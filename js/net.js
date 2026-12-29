@@ -1,6 +1,8 @@
 // Serverless peer-to-peer presence and messaging (WebRTC, signalling over public Nostr relays).
 // Everyone who has the page open joins the same "lobby" room, so the site knows who is here right now.
 const APP_ID = 'boresh-perfect-cut-maboox-v1';
+// Same well-known relays that work for Paintwo
+const RELAYS = ['wss://relay.damus.io', 'wss://nos.lol', 'wss://relay.primal.net', 'wss://relay.nostr.band', 'wss://nostr.mom', 'wss://relay.snort.social', 'wss://offchain.pub'];
 
 let trystero = null;
 async function lib() {
@@ -18,7 +20,7 @@ export class Channel {
   async _join() {
     const { joinRoom, selfId } = await lib();
     this.selfId = selfId;
-    this.room = joinRoom({ appId: APP_ID }, this.roomName);
+    this.room = joinRoom({ appId: APP_ID, relayUrls: RELAYS, relayRedundancy: RELAYS.length }, this.roomName);
     const [sendHello, getHello] = this.room.makeAction('hello');
     const [sendMsg, getMsg] = this.room.makeAction('msg');
     this._sendHello = sendHello; this._sendMsg = sendMsg;
