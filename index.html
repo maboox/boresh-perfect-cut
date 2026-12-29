@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#f7f4ee">
+<title>برش · Boresh — یک برش دقیق، هر روز</title>
+<meta name="description" content="بازی سه‌بعدی برش دقیق: جسم را بچرخان، یک خط بکش و دقیقاً نصف، یک‌سوم یا یک‌چهارمش را جدا کن. چندنفره‌ی زنده و بدون سرور. | A 3D precision slicing game with serverless live multiplayer.">
+<meta property="og:title" content="برش · Boresh">
+<meta property="og:description" content="یک برش دقیق، هر روز — One perfect cut, every day">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <a class="logo" href="./" aria-label="Boresh"><span class="logo-a" data-t="title">برش</span><svg class="logo-cut" viewBox="0 0 100 20" preserveAspectRatio="none"><line x1="0" y1="16" x2="100" y2="4"/></svg></a>
+    <div class="top-tools">
+      <button id="onlineBtn" class="pill" aria-label="online"><span class="dot"></span><b id="onlineCount">۱</b> <span data-t="online">آنلاین</span></button>
+      <button id="statsBtn" class="icon" data-ta="best"><svg viewBox="0 0 24 24"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Zm-3 1h3v2a3 3 0 0 1-3-3Zm13 0h3a3 3 0 0 1-3 3V5ZM12 12v4m-4 4h8m-6-4h4l1 4H9l1-4Z"/></svg></button>
+      <button id="helpBtn" class="icon" data-ta="howTo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9M12 17.2v.3"/></svg></button>
+      <button id="langBtn" class="pill lang" data-t="lang">English</button>
+    </div>
+  </header>
+
+  <nav class="modes" role="tablist">
+    <button class="mode on" data-mode="daily" data-t="daily">چالش امروز</button>
+    <button class="mode" data-mode="practice" data-t="practice">تمرین آزاد</button>
+    <button class="mode" data-mode="arena"><span class="live"></span><span data-t="arena">میدان زنده</span></button>
+    <button class="mode" data-mode="room" data-t="room">اتاق خصوصی</button>
+  </nav>
+
+  <section class="brief">
+    <div class="brief-row">
+      <p id="subline" class="subline"></p>
+      <div id="dots" class="dots"></div>
+    </div>
+    <h1 id="objName" class="obj-name"></h1>
+    <p class="target-line"><span data-t="cutOff">جدا کن:</span> <strong id="targetText"></strong></p>
+  </section>
+
+  <main id="stage">
+    <canvas id="scene"></canvas>
+    <canvas id="draw"></canvas>
+    <div id="timer" class="timer" hidden><svg viewBox="0 0 44 44"><circle class="trk" cx="22" cy="22" r="19"/><circle id="timerArc" class="arc" cx="22" cy="22" r="19"/></svg><b id="timerNum"></b></div>
+    <div id="toast" class="toast" hidden></div>
+    <div id="hint" class="hint"><svg viewBox="8 0 52 62"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 42V14a4 4 0 0 1 8 0v16a4 4 0 0 1 8 0v3a4 4 0 0 1 8 0v3a3.5 3.5 0 0 1 7 0v10c0 8-5 13-13 13h-8c-5 0-8-2-11-6l-9-11a3.5 3.5 0 0 1 5-5l5 5"/><path d="M37.5 18A10 10 0 1 0 18.5 18"/><path d="M15 15l3.5 3.5L22 15"/></g></svg></div>
+    <div class="stage-tools">
+      <button id="xrayBtn" class="chip" aria-pressed="false" data-t="xray">دید شیشه‌ای</button>
+    </div>
+    <aside id="arenaPanel" class="arena-panel" hidden>
+      <h3 data-t="session">جدول کل</h3>
+      <ol id="boardList"></ol>
+    </aside>
+  </main>
+
+  <section id="dock" class="dock">
+    <p id="caption" class="caption" aria-live="polite"></p>
+    <div class="tools">
+      <div class="seg" role="group">
+        <button id="toolRotate" class="seg-b on"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg><span data-t="rotate">چرخاندن</span></button>
+        <button id="toolKnife" class="seg-b"><svg viewBox="0 0 24 24"><path d="M3 21 15.5 8.5m0 0L20 4l1 3-4.2 4.2a4 4 0 0 1-1.3-2.7Z"/></svg><span data-t="knife">چاقو</span></button>
+      </div>
+      <button id="cutBtn" class="cta" disabled data-t="makeCut">برش بزن!</button>
+    </div>
+  </section>
+
+  <section id="sheet" class="sheet" hidden>
+    <div class="sheet-in">
+      <div class="verdict"><span id="verdictWord"></span><b id="scoreNum"></b><small data-t="points">امتیاز</small></div>
+      <div class="stars" id="stars"></div>
+      <div class="scale">
+        <svg id="scaleSvg" viewBox="0 0 240 110">
+          <g id="beam"><line x1="30" y1="40" x2="210" y2="40"/><path class="pan" d="M10 64h40l-6 10H16Z"/><line x1="30" y1="40" x2="30" y2="64"/><path class="pan" d="M190 64h40l-6 10h-28Z"/><line x1="210" y1="40" x2="210" y2="64"/></g>
+          <path class="post" d="M120 40v58M98 100h44"/><circle cx="120" cy="40" r="4"/>
+        </svg>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span data-t="yourCut">برش تو</span><div class="bar"><i id="barGot"></i><em id="barTarget"></em></div><b id="gotText"></b></div>
+        <p class="off"><span data-t="target">هدف</span> <b id="tgtText"></b> · <span data-t="off">اختلاف</span> <b id="offText"></b></p>
+      </div>
+      <div id="sheetExtra"></div>
+      <div class="sheet-btns">
+        <button id="shareBtn" class="ghost" data-t="share">اشتراک‌گذاری</button>
+        <button id="nextBtn" class="cta" data-t="next">بعدی</button>
+      </div>
+    </div>
+  </section>
+
+  <dialog id="modal"><form method="dialog" class="modal-in"><div id="modalBody"></div><button class="cta" data-t="close">بستن</button></form></dialog>
+</div>
+<noscript>این بازی به جاوااسکریپت نیاز دارد. / This game needs JavaScript.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
