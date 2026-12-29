@@ -3,7 +3,7 @@
 **یک برش دقیق، هر روز** — بازی سه‌بعدی برش دقیق، فارسی و انگلیسی، با چندنفره‌ی زنده‌ی بدون سرور.
 **One perfect cut, every day** — a 3D precision‑slicing game in Persian & English with serverless live multiplayer.
 
-▶️ **بازی کن / Play:** https://maboox.github.io/boresh-perfect-cut/
+▶️ **بازی کن / Play:** http://www.maboox.com/boresh-perfect-cut/
 
 ![Boresh](og.png)
 
