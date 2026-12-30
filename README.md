@@ -5,7 +5,10 @@
 
 ▶️ **بازی کن / Play:** http://www.maboox.com/boresh-perfect-cut/
 
-![Boresh](og.png)
+<p align="center">
+  <img src="docs/boresh-1.jpg" alt="boresh-1" width="260">
+  <img src="docs/boresh-2.jpg" alt="boresh-2" width="520">
+</p>
 
 ---
 
