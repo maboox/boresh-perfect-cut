@@ -138,7 +138,7 @@ const STR = {
   },
 };
 
-let lang = localStorage.getItem('boresh.lang') || 'fa';
+let lang = localStorage.getItem('boresh.lang') || 'en';
 
 export function getLang() { return lang; }
 export function setLang(l) {
